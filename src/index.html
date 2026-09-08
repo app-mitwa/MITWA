@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#12233f" />
+    <meta name="description" content="Private, inclusive sexual-health information and routes to trusted UK care." />
+    <title>MITWA — private sexual-health guidance</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/runtime-config.js"></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="MITWA home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>MITWA</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Primary navigation">
+        <a href="#ask">Ask MITWA</a>
+        <a href="#learn">Learn</a>
+        <a href="#check">Check what to do</a>
+        <a href="#care">Find care</a>
+        <a href="#trust">Trust</a>
+      </nav>
+      <button class="quick-exit" type="button" data-quick-exit>Quick exit</button>
+    </header>
+
+    <main id="main">
+      <section class="urgent-bar" aria-label="Urgent help">
+        <strong>Need urgent help?</strong>
+        <span>If you or someone else is in immediate danger, call 999. For urgent medical help, use NHS 111 in your nation.</span>
+        <a href="#urgent">View urgent routes</a>
+      </section>
+
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">UK prototype · For adults 18+</p>
+          <h1>Private answers. Clear next steps. No shame.</h1>
+          <p class="lede">Understand a sexual-health concern, check how quickly to act, and find the right kind of care—without creating an account.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#ask">Ask privately</a>
+            <a class="button secondary" href="#care">Find sexual-health care</a>
+          </div>
+          <p class="boundary">MITWA provides information and navigation, not diagnosis or emergency care.</p>
+        </div>
+        <aside class="privacy-card" aria-labelledby="privacy-title">
+          <span class="privacy-icon" aria-hidden="true">◎</span>
+          <p class="eyebrow">Your privacy mode</p>
+          <h2 id="privacy-title">Choose what this device remembers</h2>
+          <div class="mode-options" role="radiogroup" aria-label="Privacy mode">
+            <button class="mode active" type="button" role="radio" aria-checked="true" data-mode="none">
+              <strong>No history</strong><span>Nothing saved after this tab closes</span>
+            </button>
+            <button class="mode" type="button" role="radio" aria-checked="false" data-mode="device">
+              <strong>Save on this device</strong><span>Keep preferences in this browser</span>
+            </button>
+          </div>
+          <button class="text-button" type="button" data-clear>Clear this session</button>
+          <p class="mode-status" aria-live="polite">No-history mode is on.</p>
+        </aside>
+      </section>
+
+      <section class="task-section" id="check" aria-labelledby="task-title">
+        <div class="section-heading">
+          <p class="eyebrow">Start with what you need</p>
+          <h2 id="task-title">What can we help with today?</h2>
+        </div>
+        <div class="task-grid">
+          <button class="task-card coral" type="button" data-route="Something happened">
+            <span class="task-number">01</span><strong>Something happened</strong><span>Exposure, condom failure, assault or pregnancy concern</span><span class="arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="task-card blue" type="button" data-route="I have symptoms">
+            <span class="task-number">02</span><strong>I have symptoms</strong><span>Understand red flags and when to seek care</span><span class="arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="task-card yellow" type="button" data-route="Should I test?">
+            <span class="task-number">03</span><strong>Should I test?</strong><span>Explore testing needs and service options</span><span class="arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="task-card mint" type="button" data-route="Help me prevent">
+            <span class="task-number">04</span><strong>Help me prevent</strong><span>Find information about PrEP, contraception and vaccines</span><span class="arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="ask-section" id="ask" aria-labelledby="ask-title">
+        <div class="ask-intro">
+          <p class="eyebrow light">Guided information prototype</p>
+          <h2 id="ask-title">Ask what you cannot ask anywhere else.</h2>
+          <p>Choose a starting point. This demo uses fixed, non-diagnostic guidance; a clinically governed retrieval service is required before live conversational answers.</p>
+          <ul class="assurance-list">
+            <li>Designed for no-history use</li>
+            <li>Shows sources and review dates</li>
+            <li>Urgent routes replace conversation</li>
+          </ul>
+        </div>
+        <div class="ask-panel">
+          <p class="panel-label">Choose a question</p>
+          <div class="prompt-list">
+            <button type="button" data-prompt="test">When should I get an STI test?</button>
+            <button type="button" data-prompt="exposure">I think I may have been exposed to HIV.</button>
+            <button type="button" data-prompt="privacy">Will this be kept private?</button>
+          </div>
+          <article class="answer" aria-live="polite" hidden>
+            <p class="answer-kicker">MITWA guidance</p>
+            <h3 data-answer-title></h3>
+            <p data-answer-body></p>
+            <div class="answer-meta"><span data-answer-urgency></span><span>Prototype content · Requires clinical approval</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="learn-section" id="learn" aria-labelledby="learn-title">
+        <div class="section-heading split">
+          <div><p class="eyebrow">Evidence you can inspect</p><h2 id="learn-title">Learn without losing the next step.</h2></div>
+          <p>Published articles can be supplied by Sanity only after clinical approval, with their source, jurisdiction, version and review date attached.</p>
+        </div>
+        <div class="content-grid" data-content-grid>
+          <article class="content-card"><p class="tag">Testing</p><h3>Choosing the right time to test</h3><p>What timing changes, what a test can tell you, and where to go next.</p><footer><span>UK</span><span>Prototype · review required</span></footer></article>
+          <article class="content-card"><p class="tag">Consent</p><h3>Consent can change at any time</h3><p>Plain-language prompts for checking in, pausing and talking about boundaries.</p><footer><span>UK</span><span>Prototype · review required</span></footer></article>
+          <article class="content-card"><p class="tag">Prevention</p><h3>Understanding PrEP and PEP</h3><p>How these options differ and why timing can matter after a possible exposure.</p><footer><span>UK</span><span>Prototype · review required</span></footer></article>
+        </div>
+        <p class="content-status" data-content-status aria-live="polite">Showing bundled prototype content.</p>
+      </section>
+
+      <section class="care-section" id="care" aria-labelledby="care-title">
+        <div>
+          <p class="eyebrow">Find care</p>
+          <h2 id="care-title">Start with your nation and need.</h2>
+          <p>Service rules differ across the UK. This prototype routes to national services; a verified local directory is the next governed integration.</p>
+        </div>
+        <form class="care-form" data-care-form>
+          <label>Nation<select name="nation"><option>England</option><option>Scotland</option><option>Wales</option><option>Northern Ireland</option></select></label>
+          <label>What do you need?<select name="need"><option>Testing</option><option>Symptoms</option><option>Possible HIV exposure</option><option>Contraception</option><option>Support after assault</option></select></label>
+          <button class="button primary" type="submit">Show a safe starting point</button>
+        </form>
+        <article class="care-result" data-care-result aria-live="polite" hidden></article>
+      </section>
+
+      <section class="urgent-section" id="urgent" aria-labelledby="urgent-title">
+        <p class="eyebrow">Do not wait for a chat reply</p>
+        <h2 id="urgent-title">Urgent routes stay human.</h2>
+        <div class="urgent-grid">
+          <article><strong>Immediate danger</strong><p>Call 999 or go to A&amp;E.</p></article>
+          <article><strong>Urgent medical help</strong><p>Use the NHS urgent-care service for your nation.</p></article>
+          <article><strong>Possible HIV exposure</strong><p>Seek urgent professional advice now; timing matters.</p></article>
+          <article><strong>Sexual assault</strong><p>Specialist, confidential support is available. You can choose what happens next.</p></article>
+        </div>
+      </section>
+
+      <section class="trust-section" id="trust" aria-labelledby="trust-title">
+        <div class="section-heading split">
+          <div><p class="eyebrow">Trust is a feature</p><h2 id="trust-title">What MITWA must prove.</h2></div>
+          <p>This release is a product prototype—not a live clinical service. The gates below must be evidenced before public clinical use.</p>
+        </div>
+        <div class="trust-grid">
+          <article><span>01</span><h3>Clinical governance</h3><p>Clinical owner: Dr Aman Sharma. Approved sources, version history and urgent-content withdrawal remain publication requirements.</p></article>
+          <article><span>02</span><h3>Privacy by default</h3><p>Minimum necessary data, no sensitive analytics payloads and clear deletion controls.</p></article>
+          <article><span>03</span><h3>Accessible routes</h3><p>WCAG 2.2 AA target, disabled-user research and alternatives to digital access.</p></article>
+          <article><span>04</span><h3>Safety evidence</h3><p>Gold-case testing, hazard controls, incident ownership, rollback and human escalation.</p></article>
+        </div>
+      </section>
+
+      <section class="org-section" aria-labelledby="org-title">
+        <div><p class="eyebrow light">For organisations</p><h2 id="org-title">A safer digital front door starts with one defined pathway.</h2></div>
+        <p>MITWA is designed for paid, outcomes-led pilots with providers, universities, charities and commissioners—without giving institutions access to individual sexual-health activity.</p>
+        <a class="button pale" href="mailto:app.mitwa@gmail.com?subject=MITWA%20pilot%20enquiry">Discuss a pilot</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div><a class="brand inverse" href="#top"><span class="brand-mark">M</span><span>MITWA</span></a><p>Private, inclusive sexual-health navigation.</p><p>UK Dreamers Limited · Company 14886706</p><a href="mailto:app.mitwa@gmail.com">app.mitwa@gmail.com</a></div>
+      <div><strong>Prototype</strong><a href="#trust">Clinical governance</a><a href="#trust">Privacy</a><a href="#trust">Accessibility</a></div>
+      <div><strong>Remember</strong><p>This site does not diagnose, prescribe, or replace urgent care.</p></div>
+    </footer>
+  </body>
+</html>
