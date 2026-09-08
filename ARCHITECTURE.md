@@ -7,7 +7,7 @@
 | Public/guest web app | Accessible user experience, privacy choices, task routes, approved-content display | Sanity Content API; national service links |
 | Sanity Studio (`98g4lhli`) | Drafting, evidence, jurisdiction, review status, reviewer metadata | Sanity datasets; publish webhook to Vercel |
 | GitHub (`app-mitwa/MITWA`) | Source code, schema definitions, change history, pull requests, CI build | Vercel Git integration; optional Sanity schema deployment workflow |
-| Vercel (`@appmitwa-7817`) | Preview/production builds, environment values, headers, rollback and domains | Pulls GitHub `main`; exposes Sanity public config to the build |
+| Vercel (`mitwa2/mitwa`) | Preview/production builds, environment values, headers, rollback and domains | Deploys at `mitwa.vercel.app`; exposes Sanity public config to the build |
 
 ## Delivery flow
 
@@ -16,7 +16,7 @@
 3. Vercel creates a preview for the commit; approved merges to `main` create production candidates.
 4. Clinical content is authored and reviewed in Sanity.
 5. Sanity publishes only approved records; a webhook can request a Vercel rebuild when static regeneration is introduced. This prototype reads approved records at runtime and falls back to bundled, clearly labelled prototype content.
-6. Once the production hostname is final, the legacy Netlify site redirects all paths to that Vercel hostname.
+6. The legacy Netlify site redirects all paths to `https://mitwa.vercel.app`.
 
 ## Environment map
 
