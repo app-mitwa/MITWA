@@ -10,16 +10,19 @@
 - GitHub default branch: `main`.
 - Sanity production dataset: `production`; development and staging remain the recommended non-production dataset names.
 - Named clinical owner: Dr Aman Sharma.
+- Sanity Studio: `MITWA Discover` (`mitwa-discover` hostname), using BHIVA and BASHH guidance.
+- Initial Sanity author, clinical reviewer, publisher and final publication authority: Dr Aman Sharma.
+- Verified-service directory owner: Aman Sharma.
 - Legal operator and contact: UK Dreamers Limited, company number 14886706; `app.mitwa@gmail.com`.
 - Vercel project and production hostname: `mitwa` at `https://mitwa.vercel.app`.
 - Legacy hosting: redirect the existing Netlify address to `https://mitwa.vercel.app`, preserving paths.
 
 ## Required before connecting production services
 
-1. GitHub maintainers, branch protection, required checks, and whether Vercel may post deployment checks.
-2. Sanity data residency, Studio hostname, editor/reviewer/publisher roles, and whether the production dataset is public or served through an authenticated proxy.
-3. Vercel preview access policy, environment ownership, and promotion/rollback rules.
-4. Intended-purpose statement, nation-specific content owners, source hierarchy, urgent-route approval, and publication authority delegated by the clinical owner.
+1. GitHub maintainers and the exact required checks; branch protection and Vercel deployment checks are approved.
+2. Sanity data residency and whether to add an independent clinical reviewer before public beta; the `production` dataset is public.
+3. Vercel preview access policy, environment ownership, and promotion/rollback rules; automatic deployment from protected `main` is approved.
+4. Intended-purpose statement, nation-specific content owners and urgent-route approval under the confirmed BHIVA/BASHH source hierarchy.
 5. Privacy position: controller/processor roles, DPIA, retention, analytics vendor/event allow-list, cookie policy, and incident ownership.
 6. Verified-service data owner, verification cadence, stale-data threshold, and correction/escalation process for each UK nation.
 7. Brand assets and approved privacy, terms, accessibility, and clinical-disclaimer copy.

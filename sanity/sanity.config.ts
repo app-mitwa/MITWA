@@ -4,10 +4,10 @@ import { visionTool } from "@sanity/vision";
 import { schemaTypes } from "./schemaTypes";
 
 export default defineConfig({
-  name: "mitwa",
-  title: "MITWA Clinical Content Studio",
+  name: "mitwa-discover",
+  title: "MITWA Discover",
   projectId: process.env.SANITY_STUDIO_PROJECT_ID || "98g4lhli",
-  dataset: process.env.SANITY_STUDIO_DATASET || "development",
+  dataset: process.env.SANITY_STUDIO_DATASET || "production",
   plugins: [deskTool(), visionTool()],
   schema: { types: schemaTypes }
 });

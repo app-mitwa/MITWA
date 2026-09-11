@@ -2,4 +2,5 @@ dist/
 .env
 .vercel/
 node_modules/
+.sanity/
 *.log

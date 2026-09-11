@@ -1,25 +1,59 @@
-export const clinicalContent = {
+import { defineArrayMember, defineField, defineType } from "sanity";
+
+export const clinicalContent = defineType({
   name: "clinicalContent",
   title: "Clinical content",
   type: "document",
   fields: [
-    { name: "stableId", title: "Stable content ID", type: "slug", validation: (Rule: any) => Rule.required() },
-    { name: "title", type: "string", validation: (Rule: any) => Rule.required() },
-    { name: "summary", type: "text", rows: 4, validation: (Rule: any) => Rule.required() },
-    { name: "body", type: "array", of: [{ type: "block" }] },
-    { name: "topic", type: "string", options: { list: ["Testing", "Consent", "Prevention", "Symptoms", "Urgent help"] } },
-    { name: "jurisdiction", type: "string", options: { list: ["UK", "England", "Scotland", "Wales", "Northern Ireland"] }, validation: (Rule: any) => Rule.required() },
-    { name: "readingLevel", type: "string", options: { list: ["plain", "standard", "clinical"] } },
-    { name: "language", type: "string", initialValue: "en-GB" },
-    { name: "sources", type: "array", of: [{ type: "object", fields: [{ name: "title", type: "string" }, { name: "url", type: "url" }, { name: "publisher", type: "string" }, { name: "publicationDate", type: "date" }] } },
-    { name: "author", type: "string" },
-    { name: "clinicalReviewer", type: "string" },
-    { name: "status", type: "string", initialValue: "draft", options: { list: ["draft", "clinicalReview", "approved", "published", "reviewDue", "withdrawn", "superseded"] } },
-    { name: "approval", type: "object", fields: [{ name: "status", type: "string", options: { list: ["pending", "approved", "rejected"] } }, { name: "approvedBy", type: "string" }, { name: "reviewDate", type: "date" }, { name: "nextReviewDate", type: "date" }] },
-    { name: "version", type: "string" },
-    { name: "changeReason", type: "text" },
-    { name: "aiRetrievalEligible", type: "boolean", initialValue: false },
-    { name: "urgentUpdate", type: "boolean", initialValue: false },
-    { name: "publishedAt", type: "datetime" }
+    defineField({ name: "stableId", title: "Stable content ID", type: "slug", validation: (rule) => rule.required() }),
+    defineField({ name: "title", type: "string", validation: (rule) => rule.required() }),
+    defineField({ name: "summary", type: "text", rows: 4, validation: (rule) => rule.required() }),
+    defineField({ name: "body", type: "array", of: [defineArrayMember({ type: "block" })] }),
+    defineField({ name: "topic", type: "string", options: { list: ["Testing", "Consent", "Prevention", "Symptoms", "Urgent help"] }, validation: (rule) => rule.required() }),
+    defineField({ name: "jurisdiction", type: "string", options: { list: ["UK", "England", "Scotland", "Wales", "Northern Ireland"] }, validation: (rule) => rule.required() }),
+    defineField({ name: "readingLevel", type: "string", options: { list: ["plain", "standard", "clinical"] }, initialValue: "plain" }),
+    defineField({ name: "language", type: "string", initialValue: "en-GB", validation: (rule) => rule.required() }),
+    defineField({
+      name: "guidelineBodies",
+      title: "Clinical guideline bodies",
+      type: "array",
+      of: [defineArrayMember({ type: "string" })],
+      options: { list: ["BHIVA", "BASHH"] },
+      initialValue: ["BHIVA", "BASHH"],
+      validation: (rule) => rule.required().min(1)
+    }),
+    defineField({
+      name: "sources",
+      type: "array",
+      of: [defineArrayMember({
+        type: "object",
+        fields: [
+          defineField({ name: "title", type: "string", validation: (rule) => rule.required() }),
+          defineField({ name: "url", type: "url", validation: (rule) => rule.required().uri({ scheme: ["https"] }) }),
+          defineField({ name: "publisher", type: "string", options: { list: ["BHIVA", "BASHH", "NHS", "NICE", "Other"] }, validation: (rule) => rule.required() }),
+          defineField({ name: "publicationDate", type: "date" })
+        ]
+      })],
+      validation: (rule) => rule.required().min(1)
+    }),
+    defineField({ name: "author", type: "string", initialValue: "Dr Aman Sharma", validation: (rule) => rule.required() }),
+    defineField({ name: "clinicalReviewer", type: "string", initialValue: "Dr Aman Sharma", validation: (rule) => rule.required() }),
+    defineField({ name: "status", type: "string", initialValue: "draft", options: { list: ["draft", "clinicalReview", "approved", "published", "reviewDue", "withdrawn", "superseded"], layout: "radio" }, validation: (rule) => rule.required() }),
+    defineField({
+      name: "approval",
+      type: "object",
+      fields: [
+        defineField({ name: "status", type: "string", initialValue: "pending", options: { list: ["pending", "approved", "rejected"], layout: "radio" }, validation: (rule) => rule.required() }),
+        defineField({ name: "approvedBy", type: "string", initialValue: "Dr Aman Sharma", validation: (rule) => rule.required() }),
+        defineField({ name: "reviewDate", type: "date", validation: (rule) => rule.required() }),
+        defineField({ name: "nextReviewDate", type: "date", validation: (rule) => rule.required() })
+      ],
+      validation: (rule) => rule.required()
+    }),
+    defineField({ name: "version", type: "string", initialValue: "1.0", validation: (rule) => rule.required() }),
+    defineField({ name: "changeReason", type: "text", validation: (rule) => rule.required() }),
+    defineField({ name: "aiRetrievalEligible", type: "boolean", initialValue: false }),
+    defineField({ name: "urgentUpdate", type: "boolean", initialValue: false }),
+    defineField({ name: "publishedAt", type: "datetime" })
   ]
-};
+});
