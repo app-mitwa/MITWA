@@ -1,5 +1,6 @@
 # MITWA India
 
+> Production uses the newer MyMitwa source snapshot. See [the production patch and release notes](production/README.md) before deploying. The prototype below is separate.
 A sexual health education app for adolescents and adults in India. The preview offers 37 articles with English and Hindi titles and summaries, a local answer finder, Body Atlas, Myth Busters, consent scenarios and India support links. Detailed explanations and quizzes are in English.
 
 **Editorial preview only.** The bundled articles, Hindi translations and safeguarding flows await human review. MITWA does not diagnose, prescribe or provide emergency response. See [release decisions](DECISIONS.md).
