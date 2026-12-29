@@ -1,7 +1,7 @@
-# Sanity content layer
+# MITWA Discover for India
 
-These schema definitions model the governed content needed by the prototype. Add them to a Sanity Studio, configure its project and dataset, and use a public dataset or a server-side read proxy. The website query returns only `clinicalContent` documents where both publication and clinical approval states are present.
+The updated schemas default new service, evidence and clinical records to India. Legacy jurisdictions remain selectable to preserve old records. No existing document is migrated or approved by these source changes.
 
-The production Studio is named **MITWA Discover**. Dr Aman Sharma is the initial content owner, clinical reviewer, publisher and final publication authority. Clinical content must cite the specific BHIVA/BASHH source used; naming a guideline body alone is not sufficient evidence.
+Use en-IN or hi-IN for new material. Link each claim to a specific dated source and identify the responsible reviewer. Prefer appropriate Indian authorities such as MoHFW, NHM, NACO and ICMR. Identify international background separately. The public updates query requires India jurisdiction, published status, clinical approval, reviewer identity and credentials, a current review window and sources.
 
-Before production, add authenticated roles, custom workflow actions, immutable publication history, scheduled review/expiry checks, emergency withdrawal, webhook-driven deployment, and clinical sign-off outside the CMS.
+Before deployment, test the schemas in a non-production dataset, establish role restrictions and review records, arrange withdrawal and expiry checks and confirm access rules. Never put a write token in the frontend. The standalone review copy does not query Sanity.

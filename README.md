@@ -1,29 +1,28 @@
-# MITWA Phase 1 prototype
+# MITWA India
 
-An accessible, responsive public utility based on the MITWA Enterprise Product Design Specification. It includes task-led navigation, explicit privacy modes, a fixed-answer Ask MITWA demonstration, UK nation-aware care routing, trust gates, and a governed Sanity content query.
+> Production uses the newer MyMitwa source snapshot. See [the production patch and release notes](production/README.md) before deploying. The prototype below is separate.
+A sexual health education app for adolescents and adults in India. The preview offers 37 articles with English and Hindi titles and summaries, a local answer finder, Body Atlas, Myth Busters, consent scenarios and India support links. Detailed explanations and quizzes are in English.
 
-This is not a clinical service. It does not diagnose, recommend treatment, collect health information, create accounts, or perform clinical transactions.
+**Editorial preview only.** The bundled articles, Hindi translations and safeguarding flows await human review. MITWA does not diagnose, prescribe or provide emergency response. See [release decisions](DECISIONS.md).
 
-## Run and build
+## Run locally
 
-Requires Node.js 22+ and no third-party packages.
+Use Node.js 22 or later and Python 3. No package installation is needed for the website.
 
-```bash
+```sh
 npm run check
 npm run build
 npm run dev
 ```
 
-## Connect Sanity → GitHub → Vercel
+Open http://localhost:4173. For a portable copy, run `npm run build -- --standalone`. This also writes `MITWA-India.html` in the parent of the project. The portable file includes the same styles, data and local app logic without hosted CMS configuration.
 
-1. In Sanity project `98g4lhli`, create separate `development`, `staging`, and `production` datasets. Install the definitions in `sanity/schemaTypes` into a Studio and configure clinical author, reviewer, and publisher permissions under clinical owner Dr Aman Sharma.
-2. Use GitHub repository `app-mitwa/MITWA`, protect `main`, require the included Build workflow, and enable secret scanning.
-3. Vercel project `mitwa` in team `mitwa2` deploys at `https://mitwa.vercel.app`. Connect `app-mitwa/MITWA` for automatic deployments from `main`; keep the build command `npm run build` and output directory `dist`.
-4. Add `SANITY_PROJECT_ID`, `SANITY_DATASET`, and `SANITY_API_VERSION` to each Vercel environment. These values are public; never add a write token to this frontend.
-5. If the Sanity dataset is private, replace the browser query with a server-side API route before connecting it. Do not expose a read token in browser JavaScript.
-6. Configure Sanity CORS for the exact Vercel preview and production origins. Add a signed Sanity webhook to Vercel only when content-triggered rebuilds are required.
-7. Configure the legacy Netlify site to redirect every path to the matching path on `https://mitwa.vercel.app`.
+## Data and publishing
 
-Operator: UK Dreamers Limited, company number 14886706. Contact: `app.mitwa@gmail.com`.
+- Search and answer matching run in the browser. Searches never go to Sanity. Bookmarks and optional cycle entries use the current browser profile. They are not encrypted.
+- Quick Exit replaces the visible screen, title and current fragment. The domain, previous history entries, downloads and saved records may remain.
+- The hosted preview can explicitly request approved India summaries from Sanity on the trust page. This is separate from the bundled drafts.
+- The Vercel project uses `npm run build` and serves `dist`. The production build is blocked while review is pending. Do not merge to the deployment branch until the release checklist is complete.
+- Contact for editorial corrections is app.mitwa@gmail.com. Do not send personal medical information.
 
-See `ARCHITECTURE.md` for the application map and `DECISIONS.md` for production decisions still requiring owners.
+Publisher and operator is UK Dreamers Limited (company 14886706). Clinical and editorial lead is Dr Aman Sharma. Ownership does not certify an article.

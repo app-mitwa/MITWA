@@ -1,11 +1,12 @@
 {
-  "name": "mitwa-phase1",
+  "name": "mitwa-india",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node --check src/app.js && node --check scripts/build.mjs",
-    "dev": "python3 -m http.server 4173 -d dist"
+    "check": "node --check src/app.js && node --check src/core.js && node --check src/content.js && node --check scripts/build.mjs && node scripts/test.mjs",
+    "dev": "python3 -m http.server 4173 -d dist",
+    "test": "node scripts/test.mjs"
   }
 }
