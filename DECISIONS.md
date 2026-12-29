@@ -1,32 +1,23 @@
-# Confirmed and outstanding decisions
+# MITWA India release decisions
 
-## Confirmed for this prototype
+## Product and audience
 
-- First release: Phase 1 trustworthy public utility.
-- Geography: UK, with content and routes separated by nation.
-- Age: adults 18+.
-- Product boundary: information and navigation only; no diagnosis, prescribing, test result ingestion, accounts, or live AI.
-- Integration mode: Sanity project `98g4lhli` supplies governed content, GitHub repository `app-mitwa/MITWA` owns source, and Vercel team `mitwa2` owns previews and production deployment.
-- GitHub default branch: `main`.
-- Sanity production dataset: `production`; development and staging remain the recommended non-production dataset names.
-- Named clinical owner: Dr Aman Sharma.
-- Sanity Studio: `MITWA Discover` (`mitwa-discover` hostname), using BHIVA and BASHH guidance.
-- Initial Sanity author, clinical reviewer, publisher and final publication authority: Dr Aman Sharma.
-- Verified-service directory owner: Aman Sharma.
-- Legal operator and contact: UK Dreamers Limited, company number 14886706; `app.mitwa@gmail.com`.
-- Vercel project and production hostname: `mitwa` at `https://mitwa.vercel.app`.
-- Legacy hosting: redirect the existing Netlify address to `https://mitwa.vercel.app`, preserving paths.
+The India edition supersedes the previous UK-only product direction for this branch. It provides education for adolescents and adults. Clinical treatment, diagnoses, live chat and account creation are out of scope. Help links direct people to Indian services. International articles provide background and do not define Indian eligibility or care pathways.
 
-## Required before connecting production services
+## Accountabilities
 
-1. GitHub maintainers and the exact required checks; branch protection and Vercel deployment checks are approved.
-2. Sanity data residency and whether to add an independent clinical reviewer before public beta; the `production` dataset is public.
-3. Vercel preview access policy, environment ownership, and promotion/rollback rules; automatic deployment from protected `main` is approved.
-4. Intended-purpose statement, nation-specific content owners and urgent-route approval under the confirmed BHIVA/BASHH source hierarchy.
-5. Privacy position: controller/processor roles, DPIA, retention, analytics vendor/event allow-list, cookie policy, and incident ownership.
-6. Verified-service data owner, verification cadence, stale-data threshold, and correction/escalation process for each UK nation.
-7. Brand assets and approved privacy, terms, accessibility, and clinical-disclaimer copy.
+The existing operator is UK Dreamers Limited, company 14886706. The editorial contact is app.mitwa@gmail.com. The repository identifies Dr Aman Sharma as clinical lead and publication authority and Aman Sharma as service directory owner. Confirm accountability for India and appoint a qualified Hindi reviewer before release.
 
-## Explicitly deferred
+## Before public launch
 
-- Under-18 service, accounts, unrestricted chat, personalised recommendations, partner transactions, results, clinician workspace, commissioner analytics, NHS Login, native apps, advertising, and health-data sales.
+- [ ] An appropriately qualified clinician must check every claim, quiz, atlas explanation, urgent care message and source against applicable Indian guidance. Record the reviewer name, credentials, date, next review date and evidence in the review record. No approvals were inferred from authorship.
+- [ ] Review Hindi titles, summaries, help and language fallback with a fluent health editor. Test Hindi input on mobile keyboards.
+- [ ] Confirm service eligibility, regional availability and escalation paths against the official sources in the help page. Review safeguarding for younger visitors, including coercion, abuse and image threats. Do not make test calls to emergency lines.
+- [ ] Verify operator details, contact monitoring, correction handling, hosting logs, retention, privacy and applicable obligations for minors and sensitive local storage in India.
+- [ ] Test keyboard and screen reader navigation, desktop and mobile browsers, widths 320, 740, 741, 1024, 1080 and 1081, text zoom, denied storage and a shared browser. Confirm what remains visible after Quick Exit and browser Back.
+- [ ] Check staging Sanity roles, allowed origins, review expiry and withdrawal. Keep legacy UK records isolated from the India feed.
+- [ ] After recorded approval, update the preview labels, remove the production build guard and noindex directive in a reviewed change and verify rollback before merging.
+
+## Deployment history
+
+GitHub repository `app-mitwa/MITWA` uses main. Vercel project `mitwa2/mitwa` and hostname `mitwa.vercel.app` were previously configured. Sanity project `98g4lhli` hosts MITWA Discover. No production deployment, schema rollout, domain change or Netlify redirect is part of this branch.
